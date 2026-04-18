@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lex Agency — Agência de Influencers #1 do Brasil</title>
+  <meta name="description" content="Conectamos criadores de conteúdo às maiores marcas do mercado. Cadastre-se como influencer ou anuncie sua marca com a Lex Agency." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ─────────────────────────────────────
+       FONTS
+    ───────────────────────────────────── */
+    @import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,900&f[]=satoshi@500,700&display=swap');
+
+    /* ─────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --black: #0d0d0d;
+      --purple: #7B00FF;
+      --white: #ffffff;
+      --gray-bg: #f4f4f4;
+      --dark-card: #111111;
+      --font-heading: 'Cabinet Grotesk', 'Arial Black', sans-serif;
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-mono: 'Courier New', 'Courier Prime', monospace;
+      --shadow-sm: 4px 4px 0px 0px var(--purple);
+      --shadow-md: 8px 8px 0px 0px var(--purple);
+      --shadow-white-sm: 4px 4px 0px 0px var(--white);
+      --shadow-white-md: 8px 8px 0px 0px var(--white);
+      --transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ─────────────────────────────────────
+       DOT PATTERN
+    ───────────────────────────────────── */
+    .dot-pattern {
+      position: relative;
+    }
+    .dot-pattern::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(123,0,255,0.5) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .dot-pattern > * { position: relative; z-index: 1; }
+
+    /* ─────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 2px solid;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      border-radius: 8px;
+    }
+    .btn--purple {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--white);
+      box-shadow: var(--shadow-white-md);
+    }
+    .btn--purple:hover {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+    .btn--purple-dark {
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--white);
+      box-shadow: var(--shadow-white-sm);
+    }
+    .btn--purple-dark:hover {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+    .btn--outline-white {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn--outline-white:hover {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+    .btn--outline-black {
+      background: transparent;
+      color: var(--black);
+      border-color: var(--black);
+      box-shadow: 4px 4px 0px 0px var(--black);
+    }
+    .btn--outline-black:hover {
+      transform: translate(4px, 4px);
+      box-shadow: none;
+    }
+    .btn--lg { padding: 18px 36px; font-size: 1rem; }
+    .btn--sm { padding: 10px 20px; font-size: 0.85rem; }
+
+    /* ─────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 80px;
+      background: var(--black);
+      border-bottom: 2px solid var(--purple);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+    .nav__inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .nav__logo-icon {
+      width: 20px;
+      height: 20px;
+      background: var(--purple);
+      flex-shrink: 0;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav__links a {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--white);
+      transition: color 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .nav__links a:hover { color: var(--purple); }
+    .nav__cta { flex-shrink: 0; }
+
+    /* Hamburger */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .nav__mobile {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 80px; left: 0; right: 0;
+      background: var(--black);
+      border-bottom: 2px solid var(--purple);
+      padding: 24px 32px;
+      gap: 20px;
+      z-index: 999;
+    }
+    .nav__mobile.open { display: flex; }
+    .nav__mobile a {
+      font-family: var(--font-body);
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1.1rem;
+    }
+
+    /* ─────────────────────────────────────
+       HERO
+    ───────────────────────────────────── */
+    #hero {
+      padding: 160px 32px 100px;
+      background: var(--black);
+    }
+    .hero__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero__badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      background: transparent;
+      border: 2px solid var(--purple);
+      padding: 8px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .hero__headline {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hero__headline .outline {
+      -webkit-text-stroke: 2px var(--purple);
+      color: transparent;
+      display: block;
+    }
+    .hero__sub {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      max-width: 480px;
+    }
+    .hero__ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Browser Mockup */
+    .browser-mockup {
+      background: var(--white);
+      border: 2px solid var(--white);
+      box-shadow: 12px 12px 0px 0px var(--purple);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .browser-bar {
+      background: var(--black);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .browser-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #444;
+    }
+    .browser-dot:nth-child(1) { background: #ff5f57; }
+    .browser-dot:nth-child(2) { background: #febc2e; }
+    .browser-dot:nth-child(3) { background: #28c840; }
+    .browser-content {
+      background: var(--black);
+      padding: 20px;
+    }
+    .dash-title {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dash-card {
+      background: #111;
+      border: 1px solid var(--purple);
+      border-radius: 4px;
+      padding: 12px;
+    }
+    .dash-card__label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .dash-card__value {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .dash-card__value span { color: var(--purple); }
+    .dash-chart {
+      background: #111;
+      border: 1px solid var(--purple);
+      border-radius: 4px;
+      padding: 14px;
+    }
+    .chart-label {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 50px;
+    }
+    .chart-bar {
+      flex: 1;
+      background: var(--purple);
+      border-radius: 2px 2px 0 0;
+      opacity: 0.8;
+    }
+    .chart-bar:nth-child(even) { opacity: 0.4; }
+
+    /* ─────────────────────────────────────
+       MARQUEE
+    ───────────────────────────────────── */
+    .marquee-wrap {
+      background: var(--purple);
+      border-top: 2px solid var(--white);
+      border-bottom: 2px solid var(--white);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-text {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-right: 60px;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─────────────────────────────────────
+       PROBLEM VS SOLUTION
+    ───────────────────────────────────── */
+    #problema {
+      background: var(--white);
+      padding: 100px 32px;
+    }
+    .problema__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .problema__title {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--black);
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .problema__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .prob-card {
+      padding: 48px;
+      border-radius: 4px;
+    }
+    .prob-card--a {
+      background: var(--gray-bg);
+      border: 2px dashed #ccc;
+      opacity: 0.9;
+    }
+    .prob-card--b {
+      background: var(--purple);
+      border: 2px solid var(--white);
+      box-shadow: var(--shadow-white-md);
+    }
+    .prob-card__title {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      color: var(--black);
+    }
+    .prob-card--b .prob-card__title { color: var(--white); }
+    .prob-list { display: flex; flex-direction: column; gap: 16px; }
+    .prob-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--black);
+    }
+    .prob-card--b .prob-list li { color: var(--white); }
+    .prob-list li .icon { font-size: 1.1rem; flex-shrink: 0; }
+
+    /* ─────────────────────────────────────
+       FEATURES
+    ───────────────────────────────────── */
+    #features {
+      background: var(--black);
+      border-top: 2px solid var(--purple);
+      border-bottom: 2px solid var(--purple);
+      padding: 100px 32px;
+    }
+    .features__inner { max-width: 1280px; margin: 0 auto; }
+    .section-title {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      color: var(--white);
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-title--black { color: var(--black); }
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .feat-card {
+      background: var(--dark-card);
+      border: 2px solid var(--white);
+      box-shadow: var(--shadow-sm);
+      padding: 32px;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .feat-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px var(--purple);
+    }
+    .feat-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background 0.2s;
+      font-size: 1.2rem;
+      color: var(--white);
+    }
+    .feat-card:hover .feat-icon { background: var(--white); color: var(--purple); }
+    .feat-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .feat-card p {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────
+       HOW IT WORKS
+    ───────────────────────────────────── */
+    #como {
+      background: var(--black);
+      padding: 100px 32px;
+    }
+    .como__inner { max-width: 1280px; margin: 0 auto; }
+    .como__steps {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0;
+      position: relative;
+      margin-top: 20px;
+    }
+    .como__line {
+      position: absolute;
+      top: 44px;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: #222;
+      z-index: 0;
+    }
+    .como__step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 0 16px;
+    }
+    .como__circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+    .como__circle--purple { border: 4px solid var(--purple); color: var(--purple); }
+    .como__circle--white  { border: 4px solid var(--white);  }
+    .como__step-label {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .como__step-desc {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────
+       NICHES / PERSONAS
+    ───────────────────────────────────── */
+    #niches {
+      background: var(--white);
+      padding: 100px 32px;
+    }
+    .niches__inner { max-width: 1280px; margin: 0 auto; }
+    .niches__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .niche-card {
+      padding: 40px 36px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 280px;
+    }
+    .niche-card--purple {
+      background: var(--purple);
+      border: 2px solid var(--purple);
+      box-shadow: var(--shadow-white-md);
+    }
+    .niche-card--black {
+      background: var(--black);
+      border: 2px solid var(--black);
+      box-shadow: var(--shadow-md);
+    }
+    .niche-card--white {
+      background: var(--white);
+      border: 2px solid var(--black);
+      box-shadow: 8px 8px 0px 0px var(--black);
+    }
+    .niche-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .niche-card--purple .niche-badge { background: rgba(255,255,255,0.2); color: var(--white); border: 1px solid rgba(255,255,255,0.4); }
+    .niche-card--black .niche-badge  { background: var(--purple); color: var(--white); border: 1px solid var(--purple); }
+    .niche-card--white .niche-badge  { background: var(--black); color: var(--white); border: 1px solid var(--black); }
+    .niche-card h3 {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .niche-card--purple h3,
+    .niche-card--black h3 { color: var(--white); }
+    .niche-card--white h3 { color: var(--black); }
+    .niche-card p {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .niche-card--purple p { color: rgba(255,255,255,0.8); }
+    .niche-card--black p  { color: rgba(255,255,255,0.6); }
+    .niche-card--white p  { color: rgba(0,0,0,0.6); }
+
+    /* ─────────────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────────────── */
+    #depoimentos {
+      background: var(--purple);
+      padding: 100px 32px;
+      position: relative;
+    }
+    #depoimentos::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.4) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+    .depo__inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+    .depo__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .depo-card {
+      background: var(--white);
+      padding: 32px;
+      border-radius: 2px 24px 2px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .depo-stars { color: var(--purple); font-size: 1.1rem; letter-spacing: 2px; }
+    .depo-quote {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--black);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .depo-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    .depo-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .depo-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--black);
+      letter-spacing: 0.05em;
+    }
+    .depo-followers {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-top: 2px;
+    }
+
+    /* ─────────────────────────────────────
+       FINAL CTA
+    ───────────────────────────────────── */
+    #cta {
+      background: var(--black);
+      padding: 120px 32px;
+    }
+    .cta__inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .cta__headline {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      font-size: clamp(3rem, 7vw, 6rem);
+      letter-spacing: -0.04em;
+      color: var(--white);
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+    .cta__sub {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+    .cta__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* ─────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 2px solid var(--purple);
+      padding: 64px 32px 0;
+    }
+    .footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+    .footer__logo {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .footer__tagline {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+      max-width: 260px;
+    }
+    .footer__col-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-bottom: 20px;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: 12px; }
+    .footer__links a {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.15s;
+    }
+    .footer__links a:hover { color: var(--white); }
+    .footer__socials {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      background: #111;
+      border: 1px solid var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .social-icon:hover { background: var(--purple); }
+    .footer__socials-row { display: flex; gap: 10px; }
+    .footer__bottom {
+      border-top: 1px solid #1a1a1a;
+      padding: 20px 0;
+      text-align: center;
+    }
+    .footer__bottom span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─────────────────────────────────────
+       SECTION LABEL
+    ───────────────────────────────────── */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--purple);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .section-label--white { color: var(--white); }
+    .section-label--black { color: var(--black); }
+
+    /* ─────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero__inner { gap: 48px; }
+      .features__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+      .nav__cta { display: none; }
+      .nav__hamburger { display: flex; }
+
+      #hero { padding: 120px 20px 80px; }
+      .hero__inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .hero__headline { font-size: 3rem; }
+
+      .problema__grid { grid-template-columns: 1fr; }
+      .prob-card { padding: 32px 24px; }
+
+      .features__grid { grid-template-columns: 1fr; }
+
+      .como__steps { flex-direction: column; align-items: center; gap: 32px; }
+      .como__line { display: none; }
+
+      .niches__grid { grid-template-columns: 1fr; }
+
+      .depo__grid { grid-template-columns: 1fr; }
+
+      .footer__inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+
+      .nav__inner { padding: 0 20px; }
+      #problema, #features, #como, #niches, #depoimentos, #cta { padding: 72px 20px; }
+      footer { padding: 48px 20px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__headline { font-size: 2.4rem; }
+      .cta__headline { font-size: 2.8rem; }
+      .footer__inner { grid-template-columns: 1fr; }
+      .hero__ctas { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-icon"></div>
+        LEX
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features">Influencers</a></li>
+        <li><a href="#problema">Marcas</a></li>
+        <li><a href="#depoimentos">Cases</a></li>
+        <li><a href="#cta">Contato</a></li>
+      </ul>
+      <a href="#cta" class="btn btn--purple btn--sm nav__cta">Quero Fazer Parte</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="nav-mobile">
+      <a href="#features">Influencers</a>
+      <a href="#problema">Marcas</a>
+      <a href="#depoimentos">Cases</a>
+      <a href="#cta">Contato</a>
+      <a href="#cta" class="btn btn--purple btn--sm" style="width:fit-content;">Quero Fazer Parte</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero" class="dot-pattern">
+    <div class="hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">AGÊNCIA DE INFLUENCERS #1 DO BRASIL</div>
+        <h1 class="hero__headline">
+          SUA INFLUÊNCIA.
+          <span class="outline">NOSSO NEGÓCIO.</span>
+        </h1>
+        <p class="hero__sub">Conectamos criadores de conteúdo às maiores marcas do mercado.</p>
+        <div class="hero__ctas">
+          <a href="#cta" class="btn btn--purple btn--lg">
+            <i class="fa-solid fa-bolt"></i>
+            Cadastre-se como Influencer
+          </a>
+          <a href="#cta" class="btn btn--outline-white btn--lg">Sou uma Marca</a>
+        </div>
+      </div>
+
+      <div class="browser-mockup">
+        <div class="browser-bar">
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+          <div class="browser-dot"></div>
+        </div>
+        <div class="browser-content">
+          <div class="dash-title">LEX AGENCY — DASHBOARD</div>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <div class="dash-card__label">Seguidores</div>
+              <div class="dash-card__value"><span>2.4</span>M</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__label">Engajamento</div>
+              <div class="dash-card__value"><span>8.7</span>%</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__label">Alcance</div>
+              <div class="dash-card__value"><span>1.1</span>M</div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card__label">Cachê Médio</div>
+              <div class="dash-card__value">R$<span>12k</span></div>
+            </div>
+          </div>
+          <div class="dash-chart">
+            <div class="chart-label">CRESCIMENTO DE AUDIÊNCIA — 2025</div>
+            <div class="chart-bars">
+              <div class="chart-bar" style="height:30%"></div>
+              <div class="chart-bar" style="height:45%"></div>
+              <div class="chart-bar" style="height:38%"></div>
+              <div class="chart-bar" style="height:60%"></div>
+              <div class="chart-bar" style="height:52%"></div>
+              <div class="chart-bar" style="height:75%"></div>
+              <div class="chart-bar" style="height:68%"></div>
+              <div class="chart-bar" style="height:88%"></div>
+              <div class="chart-bar" style="height:80%"></div>
+              <div class="chart-bar" style="height:95%"></div>
+              <div class="chart-bar" style="height:90%"></div>
+              <div class="chart-bar" style="height:100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ MARQUEE ═══════════════ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-text">SAMSUNG • NIKE • IFOOD • SPOTIFY • NUBANK • AMAZON • NATURA • ADIDAS • VIVO • MAGAZINE LUIZA • RENNER • RAPPI • BRADESCO • COCA-COLA • O BOTICÁRIO •&nbsp;&nbsp;&nbsp;</span>
+      <span class="marquee-text">SAMSUNG • NIKE • IFOOD • SPOTIFY • NUBANK • AMAZON • NATURA • ADIDAS • VIVO • MAGAZINE LUIZA • RENNER • RAPPI • BRADESCO • COCA-COLA • O BOTICÁRIO •&nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════ PROBLEMA VS SOLUÇÃO ═══════════════ -->
+  <section id="problema">
+    <div class="problema__inner">
+      <p class="section-label section-label--black">A REALIDADE DO MERCADO</p>
+      <h2 class="problema__title">Por que você precisa de uma agência?</h2>
+      <div class="problema__grid">
+        <div class="prob-card prob-card--a">
+          <h3 class="prob-card__title">Sem agência:</h3>
+          <ul class="prob-list">
+            <li><span class="icon">❌</span> Marcas te ignoram</li>
+            <li><span class="icon">❌</span> Cachê abaixo do mercado</li>
+            <li><span class="icon">❌</span> Contratos confusos</li>
+            <li><span class="icon">❌</span> Zero suporte jurídico</li>
+            <li><span class="icon">❌</span> Sem estratégia de crescimento</li>
+          </ul>
+        </div>
+        <div class="prob-card prob-card--b">
+          <h3 class="prob-card__title">Com a Lex Agency:</h3>
+          <ul class="prob-list">
+            <li><span class="icon">✓</span> Acesso direto às marcas</li>
+            <li><span class="icon">✓</span> Cachê justo e negociado</li>
+            <li><span class="icon">✓</span> Contratos seguros</li>
+            <li><span class="icon">✓</span> Suporte completo</li>
+            <li><span class="icon">✓</span> Crescimento acelerado</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURES ═══════════════ -->
+  <section id="features">
+    <div class="features__inner">
+      <p class="section-label">O QUE ENTREGAMOS</p>
+      <h2 class="section-title">Tudo que você precisa<br />para dominar o mercado.</h2>
+      <div class="features__grid">
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+          <h3>Negociação de Cachê</h3>
+          <p>Maximizamos seu valor de mercado com negociações estratégicas que garantem o melhor retorno por campanha.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-handshake"></i></div>
+          <h3>Match com Marcas</h3>
+          <p>Conectamos você ao parceiro ideal por meio de um sistema proprietário de compatibilidade de audiência.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <h3>Gestão de Contratos</h3>
+          <p>Jurídico especializado em influencers garante contratos seguros, transparentes e favoráveis para você.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Crescimento de Audiência</h3>
+          <p>Estratégia de conteúdo personalizada para escalar seus números e aumentar seu alcance orgânico.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-chart-bar"></i></div>
+          <h3>Relatórios de Performance</h3>
+          <p>Dados reais das suas campanhas com métricas detalhadas de alcance, engajamento e conversão.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Suporte 24/7</h3>
+          <p>Time dedicado ao seu sucesso disponível a qualquer hora para resolver dúvidas e oportunidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+  <section id="como">
+    <div class="como__inner">
+      <p class="section-label">COMO FUNCIONA</p>
+      <h2 class="section-title">3 passos para o sucesso.</h2>
+      <div class="como__steps">
+        <div class="como__line"></div>
+        <div class="como__step">
+          <div class="como__circle como__circle--purple">01</div>
+          <div class="como__step-label">CADASTRO</div>
+          <p class="como__step-desc">Preencha seu perfil de criador com dados da sua audiência e nicho</p>
+        </div>
+        <div class="como__step">
+          <div class="como__circle como__circle--white">02</div>
+          <div class="como__step-label">MATCH</div>
+          <p class="como__step-desc">Conectamos você com marcas relevantes para o seu perfil</p>
+        </div>
+        <div class="como__step">
+          <div class="como__circle como__circle--purple">03</div>
+          <div class="como__step-label">LUCRO</div>
+          <p class="como__step-desc">Feche campanhas e receba seu cachê com total segurança</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ NICHES ═══════════════ -->
+  <section id="niches">
+    <div class="niches__inner">
+      <p class="section-label section-label--black">PARA QUEM É</p>
+      <h2 class="section-title section-title--black">Seu nicho tem espaço aqui.</h2>
+      <div class="niches__grid">
+        <div class="niche-card niche-card--purple">
+          <span class="niche-badge">LIFESTYLE &amp; MODA</span>
+          <h3>Tendências que vendem.</h3>
+          <p>Para criadores de tendências e estilo de vida que querem transformar influência em negócio.</p>
+          <a href="#cta" class="btn btn--outline-white btn--sm" style="width:fit-content;margin-top:auto;">Quero entrar</a>
+        </div>
+        <div class="niche-card niche-card--black">
+          <span class="niche-badge">TECH &amp; GAMES</span>
+          <h3>O futuro é digital.</h3>
+          <p>Para influencers do universo digital e tecnologia que dominam o cenário mais em crescimento do Brasil.</p>
+          <a href="#cta" class="btn btn--outline-white btn--sm" style="width:fit-content;margin-top:auto;">Quero entrar</a>
+        </div>
+        <div class="niche-card niche-card--white">
+          <span class="niche-badge">FITNESS &amp; SAÚDE</span>
+          <h3>Bem-estar que engaja.</h3>
+          <p>Para criadores do nicho wellness que inspiram audiências a viverem uma vida mais saudável.</p>
+          <a href="#cta" class="btn btn--outline-black btn--sm" style="width:fit-content;margin-top:auto;">Quero entrar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <section id="depoimentos">
+    <div class="depo__inner">
+      <p class="section-label section-label--white">CASES DE SUCESSO</p>
+      <h2 class="section-title">O que dizem nossos creators.</h2>
+      <div class="depo__grid">
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-quote">"A Lex Agency triplicou meu cachê em 3 meses. Eles negociaram minha campanha com a Samsung e eu recebi o dobro do que esperava. Profissionalismo do início ao fim."</p>
+          <div class="depo-author">
+            <div class="depo-avatar">BF</div>
+            <div>
+              <div class="depo-name">BIANCA FERREIRA</div>
+              <div class="depo-followers">1.2M seguidores</div>
+            </div>
+          </div>
+        </div>
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-quote">"Antes eu ficava meses sem fechar nenhum contrato. Com a Lex, em 2 semanas já tinha 3 campanhas rodando com marcas que eu sonhava em trabalhar. Simplesmente incrível."</p>
+          <div class="depo-author">
+            <div class="depo-avatar">RM</div>
+            <div>
+              <div class="depo-name">RODRIGO MATOS</div>
+              <div class="depo-followers">890K seguidores</div>
+            </div>
+          </div>
+        </div>
+        <div class="depo-card">
+          <div class="depo-stars">★★★★★</div>
+          <p class="depo-quote">"O suporte jurídico da Lex me salvou de um contrato que era uma armadilha. Eles revisaram tudo, renegociaram os termos e eu fechei com condições muito melhores."</p>
+          <div class="depo-author">
+            <div class="depo-avatar">CS</div>
+            <div>
+              <div class="depo-name">CAROLINA SOUZA</div>
+              <div class="depo-followers">2.1M seguidores</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FINAL CTA ═══════════════ -->
+  <section id="cta" class="dot-pattern">
+    <div class="cta__inner">
+      <p class="section-label">PRÓXIMO PASSO</p>
+      <h2 class="cta__headline">PRONTO PARA<br />CRESCER?</h2>
+      <p class="cta__sub">Vagas limitadas por mês. Não deixe sua influência passar despercebida<br />pelas maiores marcas do Brasil.</p>
+      <div class="cta__btns">
+        <a href="#" class="btn btn--purple btn--lg">
+          <i class="fa-solid fa-bolt"></i>
+          Quero Ser Representado
+        </a>
+        <a href="#" class="btn btn--outline-white btn--lg">Sou uma Marca</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer__inner">
+      <div>
+        <div class="footer__logo">
+          <div class="nav__logo-icon"></div>
+          LEX
+        </div>
+        <p class="footer__tagline">A agência de influencers #1 do Brasil. Conectamos creators às maiores marcas do mercado.</p>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Influencers</div>
+        <div class="footer__links">
+          <a href="#">Cadastre-se</a>
+          <a href="#">Como funciona</a>
+          <a href="#">Serviços</a>
+          <a href="#">Cases</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Marcas</div>
+        <div class="footer__links">
+          <a href="#">Anuncie</a>
+          <a href="#">Catálogo</a>
+          <a href="#">Campanhas</a>
+          <a href="#">Contato</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Redes Sociais</div>
+        <div class="footer__socials-row">
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 LEX AGENCY. TODOS OS DIREITOS RESERVADOS.</span>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ JS ═══════════════ -->
+  <script>
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('nav-mobile');
+    hamburger.addEventListener('click', () => {
+      navMobile.classList.toggle('open');
+    });
+    // Close mobile menu on link click
+    navMobile.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navMobile.classList.remove('open'));
+    });
+
+    // Navbar scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 20 ? 'rgba(13,13,13,0.97)' : '#0d0d0d';
+    });
+  </script>
+</body>
+</html>
